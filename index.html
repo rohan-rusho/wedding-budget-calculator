@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Budget Calculator - Free Online Tool</title>
+<meta name="description" content="Find the cost per guest for a wedding budget.">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f8;color:#1e293b;margin:0;line-height:1.5}header{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;text-align:center;padding:36px 16px 28px}header h1{margin:0 0 8px;font-size:28px}header p{margin:0;opacity:.92;max-width:560px;margin-left:auto;margin-right:auto}main{max-width:680px;margin:0 auto;padding:16px}.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:16px}.card h2{margin-top:0;font-size:20px}label{display:block;font-weight:600;margin:14px 0 4px}input[type=number],input[type=text],input[type=date],input[type=time],select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#fff}textarea{min-height:120px;resize:vertical}button{background:#2563eb;color:#fff;border:none;padding:12px 20px;border-radius:8px;font-size:16px;cursor:pointer;width:100%;margin-top:16px}button:hover{background:#1d4ed8}button.secondary{background:#64748b;margin-top:8px}.result{margin-top:16px;background:#eff6ff;border-left:4px solid #2563eb;padding:12px 16px;border-radius:8px}.result .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.result .row b{text-align:right}.output{white-space:pre-wrap;word-break:break-word;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin-top:12px;min-height:48px}.muted{color:#64748b;font-size:14px}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{border:1px solid #e2e8f0;padding:6px 8px;text-align:left}th{background:#f1f5f9}.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid9 button{margin-top:0}.big{font-size:28px;text-align:center;padding:16px 0}footer{text-align:center;color:#64748b;font-size:14px;padding:24px 16px 32px}.swatch{height:60px;border-radius:8px;border:1px solid #e2e8f0;margin-top:12px}.pill{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:999px;padding:2px 10px;font-size:13px;margin:2px}</style>
+</head>
+<body>
+<header><h1>Wedding Budget Calculator</h1><p>Find the cost per guest for a wedding budget.</p></header>
+<main>
+<div class="card">
+<label for="in_total">Total wedding budget <span class="muted">USD</span></label><input type="number" id="in_total" value="20000" step="any">
+<label for="in_guests">Number of guests <span class="muted">guests</span></label><input type="number" id="in_guests" value="150" step="any">
+<button id="calcBtn" type="button">Calculate</button>
+<div id="result" class="result" style="display:none"></div>
+</div>
+<div class="card"><h2>About this tool</h2><p>Find the cost per guest for a wedding budget.</p><p class="muted">Free tool. Works offline in your browser. No sign-up needed.</p></div>
+</main>
+<footer><p>Wedding Budget Calculator - Built with plain HTML, CSS and JavaScript.</p></footer>
+<script>
+function fmt(v,f){if(f==='money')return '$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(f==='pct')return (Math.round(Number(v)*100)/100)+'%';if(f==='int')return String(Math.round(Number(v)));if(f==='num2')return String(Math.round(Number(v)*100)/100);return String(v);}
+function compute(v){
+  var total = v.total;
+  var guests = v.guests;
+  return [
+    { label: "Cost per guest", value: (total/guests), format: "money" }
+  ];
+}
+var DEFAULTS = {"total":20000,"guests":150};
+function render(){
+  var v = {};
+  v.total = document.getElementById('in_total').value;
+  v.guests = document.getElementById('in_guests').value;
+  v.total = parseFloat(v.total); if (isNaN(v.total)) v.total = 0;
+  v.guests = parseFloat(v.guests); if (isNaN(v.guests)) v.guests = 0;
+  
+  var out = compute(v);
+  var el = document.getElementById('result');
+  el.style.display = 'block';
+  el.innerHTML = out.map(function(r){ return '<div class="row"><span>' + r.label + '</span><b>' + fmt(r.value, r.format) + '</b></div>'; }).join('');
+}
+document.getElementById('calcBtn').addEventListener('click', render);
+globalThis.__tool = { kind: 'formula', compute: compute, defaults: DEFAULTS };
+</script>
+</body>
+</html>
